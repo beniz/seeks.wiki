@@ -1,0 +1,21 @@
+* [https://dl.sileht.net/public/seeks/ Seeks Android Application]
+** A configurable search application for Android.
+* [[YUI|Seeks YUI]]
+** JavaScript Library for Seeks
+* [http://www.kafe-in.net/Sonka/Main Dynamic standalone UI using jquery]
+* [http://lmstfy.info Let me seeks that for you]
+* [https://github.com/ProgVal/Supybot-plugins/tree/master/Seeks Supybot IRC seeks search plugin]
+* [https://gitorious.org/gege2061-dotfiles/gege2061-dotfiles/blobs/master/irssi/scripts/seeks.pl Irssi script]
+* [http://git.kafe-in.net/fab.git/tree/weechat/seeks.pl WeeChat script]
+* [[Firefox|Firefox extension]]
+* 1-key search via Vimperator
+** (assuming Seeks is your default search engine)  <code>map l :js liberator.open(buffer.getCurrentWord());<CR></code> then select the text you want to look-up (e.g. via /text) and press "l"
+** make sure to save it in the configuration file to have the bind after restarting Firefox
+** one can do the same for videos with v, images, etc... or restrict to his own website and it makes browsing very fast
+** to make it work with Pentadactyl use the dactyl keyword
+* [[Popcorn]]
+** Seeks Plugin for Popcorn Seeks
+* maintain pipe an error msg to the browser
+** (assuming Seeks is your default search engine) <code>my_failing_cmd 2>&1 > /dev/null | xargs | sed "s/.*/'\0'/" | xargs firefox -new-tab -search</code>
+** note that firefox has to be visible to avoid creating the new tab in a new window
+** note that on Debian-based system <code>sensible-browser</code> can be used, assuming that -search is also supported by other browsers
