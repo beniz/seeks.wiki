@@ -1,0 +1,1166 @@
+Tentative API for <a href="/web/20130930043815/http://redmine.seeks-project.info/issues/370" class="external free" title="http://redmine.seeks-project.info/issues/370" rel="nofollow">http://redmine.seeks-project.info/issues/370</a>
+</p><p>API is broken into plugin dependent fragments.
+</p><p>All strings must be UTF-8 encoded.
+</p><p><br>
+</p>
+<table id="toc" class="toc" summary="Contents"><tbody><tr><td><div id="toctitle"><h2>Contents</h2></div>
+<ul>
+<li class="toclevel-1"><a href="/web/20130930043815/http://seeks-project.info/wiki/index.php/API-0.4.0#websearch"><span class="tocnumber">1</span> <span class="toctext">websearch</span></a>
+<ul>
+<li class="toclevel-2"><a href="/web/20130930043815/http://seeks-project.info/wiki/index.php/API-0.4.0#get_plugin_info"><span class="tocnumber">1.1</span> <span class="toctext">get plugin info</span></a></li>
+<li class="toclevel-2"><a href="/web/20130930043815/http://seeks-project.info/wiki/index.php/API-0.4.0#issue_a_query_and_get_search_results"><span class="tocnumber">1.2</span> <span class="toctext">issue a query and get search results</span></a></li>
+<li class="toclevel-2"><a href="/web/20130930043815/http://seeks-project.info/wiki/index.php/API-0.4.0#retrieve_a_given_result_snippet"><span class="tocnumber">1.3</span> <span class="toctext">retrieve a given result snippet</span></a></li>
+<li class="toclevel-2"><a href="/web/20130930043815/http://seeks-project.info/wiki/index.php/API-0.4.0#select_a_result_snippet:_URL_selection_capture_.2B_optional_redirect_to_the_URL"><span class="tocnumber">1.4</span> <span class="toctext">select a result snippet: URL selection capture + optional redirect to the URL</span></a></li>
+<li class="toclevel-2"><a href="/web/20130930043815/http://seeks-project.info/wiki/index.php/API-0.4.0#reject_a_result_snippet"><span class="tocnumber">1.5</span> <span class="toctext">reject a result snippet</span></a></li>
+<li class="toclevel-2"><a href="/web/20130930043815/http://seeks-project.info/wiki/index.php/API-0.4.0#get_a_list_of_most_discriminant_words_for_a_result_snippet"><span class="tocnumber">1.6</span> <span class="toctext">get a list of most discriminant words for a result snippet</span></a></li>
+<li class="toclevel-2"><a href="/web/20130930043815/http://seeks-project.info/wiki/index.php/API-0.4.0#get_all_discriminant_words_for_a_query"><span class="tocnumber">1.7</span> <span class="toctext">get all discriminant words for a query</span></a></li>
+<li class="toclevel-2"><a href="/web/20130930043815/http://seeks-project.info/wiki/index.php/API-0.4.0#get_recently_issued_queries"><span class="tocnumber">1.8</span> <span class="toctext">get recently issued queries</span></a></li>
+<li class="toclevel-2"><a href="/web/20130930043815/http://seeks-project.info/wiki/index.php/API-0.4.0#cluster_results_by_type"><span class="tocnumber">1.9</span> <span class="toctext">cluster results by type</span></a></li>
+<li class="toclevel-2"><a href="/web/20130930043815/http://seeks-project.info/wiki/index.php/API-0.4.0#cluster_results_automatically"><span class="tocnumber">1.10</span> <span class="toctext">cluster results automatically</span></a></li>
+<li class="toclevel-2"><a href="/web/20130930043815/http://seeks-project.info/wiki/index.php/API-0.4.0#rank_results_by_similarity_to_a_given_snippet"><span class="tocnumber">1.11</span> <span class="toctext">rank results by similarity to a given snippet</span></a></li>
+<li class="toclevel-2"><a href="/web/20130930043815/http://seeks-project.info/wiki/index.php/API-0.4.0#get_a_link_to_cached_snippet_content_if_one_is_known"><span class="tocnumber">1.12</span> <span class="toctext">get a link to cached snippet content if one is known</span></a></li>
+</ul>
+</li>
+<li class="toclevel-1"><a href="/web/20130930043815/http://seeks-project.info/wiki/index.php/API-0.4.0#image_websearch"><span class="tocnumber">2</span> <span class="toctext">image websearch</span></a>
+<ul>
+<li class="toclevel-2"><a href="/web/20130930043815/http://seeks-project.info/wiki/index.php/API-0.4.0#issue_a_query_and_get_search_results_2"><span class="tocnumber">2.1</span> <span class="toctext">issue a query and get search results</span></a></li>
+<li class="toclevel-2"><a href="/web/20130930043815/http://seeks-project.info/wiki/index.php/API-0.4.0#retrieve_a_given_result_snippet_2"><span class="tocnumber">2.2</span> <span class="toctext">retrieve a given result snippet</span></a></li>
+<li class="toclevel-2"><a href="/web/20130930043815/http://seeks-project.info/wiki/index.php/API-0.4.0#select_a_result_snippet:_URL_selection_capture_.2B_optional_redirect_to_the_URL_2"><span class="tocnumber">2.3</span> <span class="toctext">select a result snippet: URL selection capture + optional redirect to the URL</span></a></li>
+<li class="toclevel-2"><a href="/web/20130930043815/http://seeks-project.info/wiki/index.php/API-0.4.0#reject_a_result_snippet_2"><span class="tocnumber">2.4</span> <span class="toctext">reject a result snippet</span></a></li>
+</ul>
+</li>
+<li class="toclevel-1"><a href="/web/20130930043815/http://seeks-project.info/wiki/index.php/API-0.4.0#P2P_collaborative_filtering"><span class="tocnumber">3</span> <span class="toctext">P2P collaborative filtering</span></a>
+<ul>
+<li class="toclevel-2"><a href="/web/20130930043815/http://seeks-project.info/wiki/index.php/API-0.4.0#get_a_set_of_query_suggestions"><span class="tocnumber">3.1</span> <span class="toctext">get a set of query suggestions</span></a></li>
+<li class="toclevel-2"><a href="/web/20130930043815/http://seeks-project.info/wiki/index.php/API-0.4.0#get_a_set_of_results_recommendations_from_the_P2P_collaborative_filter"><span class="tocnumber">3.2</span> <span class="toctext">get a set of results recommendations from the P2P collaborative filter</span></a></li>
+<li class="toclevel-2"><a href="/web/20130930043815/http://seeks-project.info/wiki/index.php/API-0.4.0#recommend_a_result_to_the_P2P_collaborative_filter_for_a_given_query"><span class="tocnumber">3.3</span> <span class="toctext">recommend a result to the P2P collaborative filter for a given query</span></a></li>
+<li class="toclevel-2"><a href="/web/20130930043815/http://seeks-project.info/wiki/index.php/API-0.4.0#remove_a_result_recommendation_from_the_P2P_collaborative_filter"><span class="tocnumber">3.4</span> <span class="toctext">remove a result recommendation from the P2P collaborative filter</span></a></li>
+<li class="toclevel-2"><a href="/web/20130930043815/http://seeks-project.info/wiki/index.php/API-0.4.0#get_the_peer_ring_list_of_the_called_node"><span class="tocnumber">3.5</span> <span class="toctext">get the peer ring list of the called node</span></a></li>
+</ul>
+</li>
+<li class="toclevel-1"><a href="/web/20130930043815/http://seeks-project.info/wiki/index.php/API-0.4.0#database_direct_calls"><span class="tocnumber">4</span> <span class="toctext">database direct calls</span></a>
+<ul>
+<li class="toclevel-2"><a href="/web/20130930043815/http://seeks-project.info/wiki/index.php/API-0.4.0#get_a_database_record"><span class="tocnumber">4.1</span> <span class="toctext">get a database record</span></a></li>
+<li class="toclevel-2"><a href="/web/20130930043815/http://seeks-project.info/wiki/index.php/API-0.4.0#use_LSH_.28locality_sensitive_hashing.29_to_get_a_record_of_recommended_queries_and_URLs"><span class="tocnumber">4.2</span> <span class="toctext">use LSH (locality sensitive hashing) to get a record of recommended queries and URLs</span></a></li>
+</ul>
+</li>
+</ul>
+</td></tr></tbody></table>
+<a name="websearch" id="websearch"></a><h4> <span class="mw-headline"> websearch </span></h4>
+<p>plugin: websearch
+</p><p>resources: /info search/txt /words /cache/txt /similar/txt /cache/txt /cluster/types /cluster/auto /recent/queries
+</p><p>HTTP methods: GET, PUT, POST, DELETE
+</p><p>Unless stated otherwise, the following parameters apply to all calls:
+</p>
+<ul><li> page
+</li><li> engines
+</li><li> prs
+</li><li> lang
+</li></ul>
+<p><br>
+</p>
+<a name="get_plugin_info" id="get_plugin_info"></a><h5> <span class="mw-headline">get plugin info</span></h5>
+<p><code>GET /info</code>
+</p>
+<ul><li> example command
+</li></ul>
+<p><code>curl seeks.fr/info | python -m json.tool</code>
+</p>
+<ul><li> example output
+</li></ul>
+<pre>{
+    "version": "0.4",
+    "code-status": "experimental",
+    "url-source-code": "http: //seeks.git.sourceforge.net/git/gitweb.cgi?p=seeks/seeks;a=tree",
+    "thumbs": "off",
+    "content-analysis": "off",
+    "clustering": "on",
+    "txt-parsers": {
+        "google": {
+            "google": {
+                "default": "true"
+            }
+        },
+        "bing": {
+            "bing": {
+                "default": "true"
+            }
+        },
+        "mediawiki": {
+            "doc_mwiki": {
+                "default": "false"
+            },
+            "wikipedia": {
+                "default": "false"
+            }
+        },
+        "dailymotion": {
+            "dailymotion": {
+                "default": "true"
+            }
+        },
+        "twitter": {
+            "twitter": {
+                "default": "true"
+            },
+            "identica": {
+                "default": "true"
+            }
+        }
+    },
+}
+</pre>
+<a name="issue_a_query_and_get_search_results" id="issue_a_query_and_get_search_results"></a><h5> <span class="mw-headline">issue a query and get search results</span></h5>
+<p><code>GET /search/txt/{query}</code>
+</p><p><code>PUT /search/txt/{query}</code>
+</p><p><b>You need to append "?output=json" to your query.</b>
+</p><p>Difference between the GET &amp; PUT calls:
+GET only retrieves results.
+</p><p>PUT does store the query on the Seeks node. Stored queries can be later reused by the system, typically when proposing related queries.
+</p><p>You need to specify 
+</p>
+<ul><li> parameters
+</li></ul>
+<table cellpadding="2" cellspacing="0" border="1">
+
+<tbody><tr>
+<td> Name
+</td><td> Required
+</td><td> Description
+</td></tr>
+<tr>
+<td> <code>query</code>
+</td><td> Yes
+</td><td> url-encoded query string
+</td></tr>
+<tr>
+<td> <code>engines</code>
+</td><td> No
+</td><td> selective filter of search engines, values are those specified for every feed in configuration, of the form <code>parser:feed_name</code>, see <a href="/web/20130930043815/http://www.seeks-project.info/wiki/index.php/Seeks_Configuration#websearch_engine_selection" class="external text" title="http://www.seeks-project.info/wiki/index.php/Seeks_Configuration#websearch_engine_selection" rel="nofollow">engines configuration</a>
+</td></tr>
+<tr>
+<td> <code>rpp</code>
+</td><td> No
+</td><td> Number of requested results per page. If unspecified, the number defined by the search node is used instead.
+</td></tr>
+<tr>
+<td> <code>page</code>
+</td><td> No
+</td><td> Specifies the number of the requested page. Depends on <code>rpp</code> parameter.
+</td></tr>
+<tr>
+<td> <code>prs</code>
+</td><td> No
+</td><td> Applies a personalized ranking to the results. Takes value <code>on</code> or <code>off</code>. Default is on.
+</td></tr>
+<tr>
+<td> <code>lang</code>
+</td><td> No
+</td><td> Specifies the language of the search.
+</td></tr>
+<tr>
+<td> <code>thumbs</code>
+</td><td> No
+</td><td> Specifies whether a URI to a thumbails of every returned result is specified. Values are <code>on</code> or <code>off</code>.
+</td></tr>
+<tr>
+<td> <code>expansion</code>
+</td><td> No
+</td><td> Specifies the requested depth of the search, the higher, the more results are fetched and processed.
+</td></tr>
+<tr>
+<td> <code>peers</code>
+</td><td> No
+</td><td> Only effective when engine <code>seeks</code> is enabled (default). Allowed values, <code>local</code> for results by the called peer only, <code>ring</code> for results from the configured default peer ring of the called node. <code>ring</code> is default.
+</td></tr>
+<tr>
+<td> <code>order</code>
+</td><td> No
+</td><td> Specifies the sorting of results. Default is <code>rank</code>. Other values are <code>new-date</code> newest to old content, <code>old-date</code> old to newest content, <code>new-activity</code> newest to old recommended results, and <code>old-activity</code> old to newest recommended results.
+</td></tr>
+<tr>
+<td> <code>swords</code>
+</td><td> No
+</td><td> <code>yes</code> or <code>no</code>, specifies whether to filter similar queries with stopwords. Default is defined by the remote node.
+</td></tr>
+</tbody></table>
+<ul><li> example command
+</li></ul>
+<p><code>curl "seeks.fr/search/txt/seeks?output=json" | python -m json.tool</code>
+</p>
+<ul><li> example output
+</li></ul>
+<pre>{"query": "seeks",
+ "lang": "en",
+ "pers": "on",
+ "expansion": "1",
+ "npeers": "4",
+  "engines": [
+   "bing",
+   "blekko",
+   "google",
+   "seeks",
+   "yahoo"],
+ "date": "Wed, 27 Jul 2011 10:34:57 GMT",
+ "qtime": 0.08,
+ "snippets": [
+   {
+       "id": 1289851243,
+       "title": "Seeks Project",
+       "url": "<a href="/web/20130930043815/http://www.seeks-project.info/" class="external free" title="http://www.seeks-project.info/" rel="nofollow">http://www.seeks-project.info/</a>",
+       "summary": "Seeks is a free and open P2P design and application for enabling social websearch. Its specific purpose is to regroup users whose queries are similar so they can share both the query results and their experience on these results. On th..."
+       "seeks_meta": 4,
+       "seeks_score": 0.000710273,
+       "rank": 0.666667,
+       "cite": "<a href="/web/20130930043815/http://www.seeks-project.info/" class="external free" title="http://www.seeks-project.info/" rel="nofollow">http://www.seeks-project.info/</a>",
+       "engines": [
+           "blekko",
+           "google",
+           "seeks"
+       ],
+       "words": [
+           "results",
+           "experience"
+       ],
+       "type": "webpage",
+       "personalized": "yes"
+       "snpeers": "3"
+       "hits": "769"
+   },
+  ...]}
+</pre>
+<ul><li> error values
+</li></ul>
+<pre>400 {"error":"bad parameter"}
+408 {"error":"request timeout"}
+500 {"error": "internal" }
+</pre>
+<a name="retrieve_a_given_result_snippet" id="retrieve_a_given_result_snippet"></a><h5> <span class="mw-headline">retrieve a given result snippet</span></h5>
+<p><code> GET /search/txt/{query}/{snippet_id}</code>
+</p><p><b>You need to append "?output=json" to your query.</b>
+</p>
+<ul><li> parameters
+</li></ul>
+<table cellpadding="2" cellspacing="0" border="1">
+
+<tbody><tr>
+<td> Name
+</td><td> Required
+</td><td> Description
+</td></tr>
+<tr>
+<td> <code>query</code>
+</td><td> Yes
+</td><td> url-encoded query string
+</td></tr>
+<tr>
+<td> <code>snippet_id</code>
+</td><td> Yes
+</td><td> snippet 32bit integer id
+</td></tr>
+<tr>
+<td> <code>lang</code>
+</td><td> No
+</td><td> Specifies the language of the query.
+</td></tr>
+</tbody></table>
+<ul><li> example output
+</li></ul>
+<pre>  {
+       "id": 2098355214,
+       "title": "Seeks Project | An Open Decentralized Platform for ...",
+       "url": "<a href="/web/20130930043815/http://www.seeks-project.info/site/" class="external free" title="http://www.seeks-project.info/site/" rel="nofollow">http://www.seeks-project.info/site/</a>",
+       "summary": "Seeks is Free Software, and distributed under the AGPLv3 license...",
+       "seeks_meta": 4,
+       "seeks_score": 0.0005,
+       "rank": 0.33,
+       "cite": "<a href="/web/20130930043815/http://www.seeks-project.info/site" class="external free" title="http://www.seeks-project.info/site" rel="nofollow">http://www.seeks-project.info/site</a>",
+       cached: "<a href="/web/20130930043815/http://cached.example.com/seeks-project.info" class="external free" title="http://cached.example.com/seeks-project.info" rel="nofollow">http://cached.example.com/seeks-project.info</a>",
+       "engines": [
+           "bing",
+           "seeks",
+           "yahoo"
+       ],
+       "words": [
+           "software"
+           "free"
+           "distributed"
+       ],
+       "type": "webpage",
+       "personalized": "yes",
+       "snpeers": "3",
+       "hits": "112"
+   }
+</pre>
+<ul><li> error values
+</li></ul>
+<pre>400 { "error":"bad parameter"}
+404 { "error":"not found" }
+</pre>
+<a name="select_a_result_snippet:_URL_selection_capture_.2B_optional_redirect_to_the_URL" id="select_a_result_snippet:_URL_selection_capture_.2B_optional_redirect_to_the_URL"></a><h5> <span class="mw-headline">select a result snippet: URL selection capture + optional redirect to the URL</span></h5>
+<p><code> POST /search/txt/{query}/{snippet_id} </code>
+</p>
+<ul><li> parameters
+</li></ul>
+<table cellpadding="2" cellspacing="0" border="1">
+
+<tbody><tr>
+<td> Name
+</td><td> Required
+</td><td> Description
+</td></tr>
+<tr>
+<td> <code>query</code>
+</td><td> Yes
+</td><td> url-encoded query string
+</td></tr>
+<tr>
+<td> <code>snippet_id</code>
+</td><td> Yes
+</td><td> snippet 32bit integer id
+</td></tr>
+<tr>
+<td> <code>lang</code>
+</td><td> No
+</td><td> Specifies the language of the query.
+</td></tr>
+<tr>
+<td> <code>redirect</code>
+</td><td> No
+</td><td> redirects to the selected URL (code 302)
+</td></tr>
+<tr>
+<td> <code>cpost</code>
+</td><td> No
+</td><td> seeks node url to which to crosspost the snippet selection (URL-encode).
+</td></tr></tbody></table>
+<ul><li> error values
+</li></ul>
+<pre>403 {"error":"forbidden"}
+404 {"error":"not found"}
+</pre>
+<p>403 error occurs when trying to post a new result snippet with this call.
+</p><p>This call is reserved to the selection of results obtained in response to a query.
+</p><p>For posting a new result snippet, see <a href="/web/20130930043815/http://seeks-project.info/wiki/index.php/API-0.4.0#recommend_a_result_to_the_P2P_collaborative_filter_for_a_given_query" class="external text" title="http://seeks-project.info/wiki/index.php/API-0.4.0#recommend_a_result_to_the_P2P_collaborative_filter_for_a_given_query" rel="nofollow">2.3</a>
+</p>
+<a name="reject_a_result_snippet" id="reject_a_result_snippet"></a><h5> <span class="mw-headline">reject a result snippet</span></h5>
+<p><code>DELETE /search/txt/{query}/{snippet_id}</code>
+</p>
+<ul><li> parameters
+</li></ul>
+<table cellpadding="2" cellspacing="0" border="1">
+
+<tbody><tr>
+<td> Name
+</td><td> Required
+</td><td> Description
+</td></tr>
+<tr>
+<td> <code>query</code>
+</td><td> Yes
+</td><td> url-encoded query string
+</td></tr>
+<tr>
+<td> <code>snippet_id</code>
+</td><td> Yes
+</td><td> snippet 32bit integer id
+</td></tr>
+<tr>
+<td> <code>lang</code>
+</td><td> No
+</td><td> Specifies the language of the query.
+</td></tr>
+</tbody></table>
+<ul><li> error output
+</li></ul>
+<pre>400 {"error":"bad parameter"}
+404 {"error":"not found"}
+</pre>
+<a name="get_a_list_of_most_discriminant_words_for_a_result_snippet" id="get_a_list_of_most_discriminant_words_for_a_result_snippet"></a><h5> <span class="mw-headline">get a list of most discriminant words for a result snippet</span></h5>
+<p><code>GET /words/{query}/{snippet_id}</code>
+</p>
+<ul><li> parameters
+</li></ul>
+<table cellpadding="2" cellspacing="0" border="1">
+
+<tbody><tr>
+<td> Name
+</td><td> Required
+</td><td> Description
+</td></tr>
+<tr>
+<td> <code>query</code>
+</td><td> Yes
+</td><td> url-encoded query string
+</td></tr>
+<tr>
+<td> <code>snippet_id</code>
+</td><td> Yes
+</td><td> snippet 32bit integer id
+</td></tr>
+<tr>
+<td> <code>lang</code>
+</td><td> No
+</td><td> Specifies the language of the query.
+</td></tr>
+</tbody></table>
+<ul><li> example output
+</li></ul>
+<pre>{words: [
+ "software",
+ "free",
+ "distributed"
+]}
+</pre>
+<ul><li> error values
+</li></ul>
+<pre>400 {"error":"bad parameter"}
+404 {"error":"not found"}
+</pre>
+<a name="get_all_discriminant_words_for_a_query" id="get_all_discriminant_words_for_a_query"></a><h5> <span class="mw-headline">get all discriminant words for a query</span></h5>
+<p><code>GET /words/{query}</code>
+</p>
+<ul><li> parameters
+</li></ul>
+<table cellpadding="2" cellspacing="0" border="1">
+
+<tbody><tr>
+<td> Name
+</td><td> Required
+</td><td> Description
+</td></tr>
+<tr>
+<td> <code>query</code>
+</td><td> Yes
+</td><td> url-encoded query string
+</td></tr>
+<tr>
+<td> <code>lang</code>
+</td><td> No
+</td><td> Specifies the language of the query.
+</td></tr>
+</tbody></table>
+<ul><li> example output
+</li></ul>
+<pre>{"words": [
+ "software",
+ "free",
+ "distributed"
+]}
+</pre>
+<ul><li> error values
+</li></ul>
+<pre>400 {"error":"bad parameter"}
+</pre>
+<a name="get_recently_issued_queries" id="get_recently_issued_queries"></a><h5> <span class="mw-headline">get recently issued queries</span></h5>
+<p><code>GET /recent/queries</code>
+</p>
+<ul><li> parameters
+</li></ul>
+<table cellpadding="2" cellspacing="0" border="1">
+
+<tbody><tr>
+<td> Name
+</td><td> Required
+</td><td> Description
+</td></tr>
+<tr>
+<td> <code>nq</code>
+</td><td> No
+</td><td> Specifies the maximum number of requested recent queries.
+</td></tr>
+</tbody></table>
+<ul><li> example output
+</li></ul>
+<pre>{"queries": [
+  "seeks",
+  "debian laptop"
+ ]}
+</pre>
+<ul><li> error values
+</li></ul>
+<p>none
+</p>
+<a name="cluster_results_by_type" id="cluster_results_by_type"></a><h5> <span class="mw-headline">cluster results by type</span></h5>
+<p><code>GET /cluster/types/{query}</code>
+</p>
+<ul><li> parameters
+</li></ul>
+<table cellpadding="2" cellspacing="0" border="1">
+
+<tbody><tr>
+<td> Name
+</td><td> Required
+</td><td> Description
+</td></tr>
+<tr>
+<td> <code>query</code>
+</td><td> Yes
+</td><td> url-encoded query string
+</td></tr>
+<tr>
+<td> <code>lang</code>
+</td><td> No
+</td><td> Specifies the language of the query.
+</td></tr>
+</tbody></table>
+<ul><li> example output
+</li></ul>
+<ul><li> error values
+</li></ul>
+<pre>400 {"error":"bad parameter"}
+</pre>
+<a name="cluster_results_automatically" id="cluster_results_automatically"></a><h5> <span class="mw-headline">cluster results automatically</span></h5>
+<p><code>GET /cluster/auto/{query}</code>
+</p>
+<ul><li> parameters
+</li></ul>
+<table cellpadding="2" cellspacing="0" border="1">
+
+<tbody><tr>
+<td> Name
+</td><td> Required
+</td><td> Description
+</td></tr>
+<tr>
+<td> <code>query</code>
+</td><td> Yes
+</td><td> url-encoded query string
+</td></tr>
+<tr>
+<td> <code>nclusters</code>
+</td><td> No
+</td><td> maximum number of requested clusters
+</td></tr>
+<tr>
+<td> <code>lang</code>
+</td><td> No
+</td><td> Specifies the language of the query.
+</td></tr>
+</tbody></table>
+<ul><li> example output
+</li></ul>
+<pre>{"query":"haskell",
+ "lang":"en",
+ "pers":"on",
+ "expansion":"1",
+ "npeers":"3",
+ "engines":["seeks"],
+ "date":"Thu, 04 Aug 2011 11:54:06 GMT",
+ "qtime":2.21,
+ "clusters":[{"label":"tutorials history",
+              "snippets":[{"id":4273810721,
+                           "title":"Haskell - HaskellWiki",
+                           "url":"<a href="/web/20130930043815/http://haskell.org/" class="external free" title="http://haskell.org" rel="nofollow">http://haskell.org</a>",
+                           "summary":"30 Nov 2010 – Repository for information on the lazy functional programming language Haskell",
+                           "seeks_meta":1,
+                           "seeks_score":0.000240117,
+                           "rank":0,
+                           "cite":"<a href="/web/20130930043815/http://haskell.org/" class="external free" title="http://haskell.org" rel="nofollow">http://haskell.org</a>",
+                           "engines":["seeks"],
+                           "words":[history,tutorials],
+                           "type":"webpage",
+                           "personalized":"yes",
+                           "snpeers":"1",
+                           "hits":"1"}]},
+             {"label":"implementations history",
+              "snippets":[{"id":1329631803,
+                           "title":"Haskell (programming language) - Wikipedia","url":"<a href="/web/20130930043815/http://en.wikipedia.org/wiki/haskell_(programming_language)" class="external free" title="http://en.wikipedia.org/wiki/haskell_(programming_language)" rel="nofollow">http://en.wikipedia.org/wiki/haskell_(programming_language)</a>",
+                           "summary":"Haskell 3] is a standardized, general-purpose purely functional programming language",
+                           "seeks_meta":1,
+                           "seeks_score":0.000141817,
+                           "rank":0,
+                           "cite":"<a href="/web/20130930043815/http://en.wikipedia.org/wiki/haskell_(programming_language)" class="external free" title="http://en.wikipedia.org/wiki/haskell_(programming_language)" rel="nofollow">http://en.wikipedia.org/wiki/haskell_(programming_language)</a>",
+                           "engines":["seeks"],
+                           "words":[history,implementations],
+                           "type":"webpage",
+                           "personalized":"yes"}]}]}
+</pre>
+<ul><li> error values
+</li></ul>
+<pre>400 {"error":"bad parameter"}
+</pre>
+<a name="rank_results_by_similarity_to_a_given_snippet" id="rank_results_by_similarity_to_a_given_snippet"></a><h5> <span class="mw-headline">rank results by similarity to a given snippet</span></h5>
+<p><code>GET /similar/txt/{query}/{snippet_id}</code>
+</p>
+<ul><li> parameters
+</li></ul>
+<table cellpadding="2" cellspacing="0" border="1">
+
+<tbody><tr>
+<td> Name
+</td><td> Required
+</td><td> Description
+</td></tr>
+<tr>
+<td> <code>query</code>
+</td><td> Yes
+</td><td> url-encoded query string
+</td></tr>
+<tr>
+<td> <code>snippet_id</code>
+</td><td> Yes
+</td><td> snippet 32bit integer id
+</td></tr>
+<tr>
+<td> <code>lang</code>
+</td><td> No
+</td><td> Specifies the language of the query.
+</td></tr>
+</tbody></table>
+<ul><li> example output
+</li></ul>
+<p>Same as regular search but with snippets ranked in decreasing order of similarity to the snippet with the specified id.
+</p>
+<ul><li> error values
+</li></ul>
+<pre>400 {"error":"bad parameter"}
+404 {"error":"not found"}
+</pre>
+<a name="get_a_link_to_cached_snippet_content_if_one_is_known" id="get_a_link_to_cached_snippet_content_if_one_is_known"></a><h5> <span class="mw-headline">get a link to cached snippet content if one is known</span></h5>
+<p><code>GET /cache/txt/{query}</code>
+</p>
+<ul><li> parameters
+</li></ul>
+<table cellpadding="2" cellspacing="0" border="1">
+
+<tbody><tr>
+<td> Name
+</td><td> Required
+</td><td> Description
+</td></tr>
+<tr>
+<td> <code>query</code>
+</td><td> Yes
+</td><td> url-encoded query string
+</td></tr>
+<tr>
+<td> <code>url</code>
+</td><td> Yes
+</td><td> URL
+</td></tr>
+<tr>
+<td> <code>lang</code>
+</td><td> No
+</td><td> Specifies the language of the query.
+</td></tr>
+</tbody></table>
+<ul><li> example output
+</li></ul>
+<p>Cached page as returned content.
+</p>
+<ul><li> error values
+</li></ul>
+<pre>400 {"error":"bad parameter"}
+404 {"error":"not found"}
+</pre>
+<a name="image_websearch" id="image_websearch"></a><h4> <span class="mw-headline"> image websearch </span></h4>
+<p>plugin: img_websearch
+</p><p>resources: search/img /similar/img
+</p><p>HTTP methods: GET, PUT
+</p><p>Unless stated otherwise, the following parameters apply to all calls:
+</p>
+<ul><li> page
+</li><li> engines
+</li><li> prs
+</li><li> lang
+</li></ul>
+<a name="issue_a_query_and_get_search_results_2" id="issue_a_query_and_get_search_results_2"></a><h5> <span class="mw-headline">issue a query and get search results</span></h5>
+<p><code>GET /search/img/{query}</code>
+</p><p><code>PUT /search/img/{query}</code>
+</p><p>Difference between the GET &amp; PUT calls:
+GET only retrieves results.
+</p><p>PUT does store the query on the Seeks node. Stored queries can be later reused by the system, typically when proposing related queries.
+</p>
+<ul><li> parameters
+</li></ul>
+<table cellpadding="2" cellspacing="0" border="1">
+
+<tbody><tr>
+<td> Name
+</td><td> Required
+</td><td> Description
+</td></tr>
+<tr>
+<td> <code>query</code>
+</td><td> Yes
+</td><td> url-encoded query string
+</td></tr>
+<tr>
+<td> <code>engines</code>
+</td><td> No
+</td><td> selective filter of search engines, values are those specified for every feed in configuration, of the form <code>parser:feed_name</code>, see <a href="/web/20130930043815/http://www.seeks-project.info/wiki/index.php/Seeks_Configuration#websearch_engine_selection" class="external text" title="http://www.seeks-project.info/wiki/index.php/Seeks_Configuration#websearch_engine_selection" rel="nofollow">engines configuration</a>
+</td></tr>
+<tr>
+<td> <code>rpp</code>
+</td><td> No
+</td><td> Number of requested results per page. If unspecified, the number defined by the search node is used instead.
+</td></tr>
+<tr>
+<td> <code>page</code>
+</td><td> No
+</td><td> Specifies the number of the requested page. Depends on <code>rpp</code> parameter.
+</td></tr>
+<tr>
+<td> <code>prs</code>
+</td><td> No
+</td><td> Applies a personalized ranking to the results. Takes value <code>on</code> or <code>off</code>. Default is on.
+</td></tr>
+<tr>
+<td> <code>lang</code>
+</td><td> No
+</td><td> Specifies the language of the search.
+</td></tr>
+<tr>
+<td> <code>thumbs</code>
+</td><td> No
+</td><td> Specifies whether a URI to a thumbails of every returned result is specified. Values are <code>on</code> or <code>off</code>.
+</td></tr>
+<tr>
+<td> <code>expansion</code>
+</td><td> No
+</td><td> Specifies the requested depth of the search, the higher, the more results are fetched and processed.
+</td></tr>
+<tr>
+<td> <code>peers</code>
+</td><td> No
+</td><td> Only effective when engine <code>seeks</code> is enabled (default). Allowed values, <code>local</code> for results by the called peer only, <code>p2p</code> for results from the configured default peer ring of the called node. <code>p2p</code> is default.
+</td></tr>
+<tr>
+<td> <code>order</code>
+</td><td> No
+</td><td> Specifies the sorting of results. Default is <code>rank</code>. Other values are <code>new-date</code> newest to old content, <code>old-date</code> old to newest content, <code>new-activity</code> newest to old recommended results, and <code>old-activity</code> old to newest recommended results.
+</td></tr>
+</tbody></table>
+<ul><li> example output
+</li></ul>
+<pre>{"query": "seeks",
+ "lang": "en",
+ "pers": "on",
+ "expansion": "1",
+ "npeers": "4",
+  "engines": [
+   "bing",
+   "blekko",
+   "google",
+   "seeks",
+   "yahoo"],
+ "date": "Wed, 27 Jul 2011 10:34:57 GMT",
+ "qtime": 0.08,
+  "snippets": [
+    {
+       "id":1715241010,
+       "title":"Seeks.svg",
+       "url":"<a href="/web/20130930043815/http://commons.wikipedia.org/wiki/File:Seeks.svg" class="external free" title="http://commons.wikipedia.org/wiki/File:Seeks.svg" rel="nofollow">http://commons.wikipedia.org/wiki/File:Seeks.svg</a>",
+       "summary":"",
+       "seeks_meta":0,
+       "seeks_score":1,
+       "rank":0,
+       "cite":"<a href="/web/20130930043815/http://commons.wikipedia.org/wiki/File:Seeks.svg" class="external free" title="http://commons.wikipedia.org/wiki/File:Seeks.svg" rel="nofollow">http://commons.wikipedia.org/wiki/File:Seeks.svg</a>",
+       "cached":"//upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Seeks.svg/120px-Seeks.svg.png",
+       "engines":[],
+       "type":"image",
+       "personalized":"no"
+     },
+  ...]}
+</pre>
+<ul><li> error values
+</li></ul>
+<pre>400 {"error":"bad parameter"}
+408 {"error":"request timeout"}
+500 {"error": "internal" }
+</pre>
+<a name="retrieve_a_given_result_snippet_2" id="retrieve_a_given_result_snippet_2"></a><h5> <span class="mw-headline">retrieve a given result snippet</span></h5>
+<p><code> GET /search/img/{query}/{snippet_id}</code>
+</p>
+<ul><li> parameters
+</li></ul>
+<table cellpadding="2" cellspacing="0" border="1">
+
+<tbody><tr>
+<td> Name
+</td><td> Required
+</td><td> Description
+</td></tr>
+<tr>
+<td> <code>query</code>
+</td><td> Yes
+</td><td> url-encoded query string
+</td></tr>
+<tr>
+<td> <code>snippet_id</code>
+</td><td> Yes
+</td><td> snippet 32bit integer id
+</td></tr>
+<tr>
+<td> <code>lang</code>
+</td><td> No
+</td><td> Specifies the language of the query.
+</td></tr>
+</tbody></table>
+<ul><li> example output
+</li></ul>
+<pre> "snippets": [
+    {
+       "id":1715241010,
+       "title":"Seeks.svg",
+       "url":"<a href="/web/20130930043815/http://commons.wikipedia.org/wiki/File:Seeks.svg" class="external free" title="http://commons.wikipedia.org/wiki/File:Seeks.svg" rel="nofollow">http://commons.wikipedia.org/wiki/File:Seeks.svg</a>",
+       "summary":"",
+       "seeks_meta":0,
+       "seeks_score":1,
+       "rank":0,
+       "cite":"<a href="/web/20130930043815/http://commons.wikipedia.org/wiki/File:Seeks.svg" class="external free" title="http://commons.wikipedia.org/wiki/File:Seeks.svg" rel="nofollow">http://commons.wikipedia.org/wiki/File:Seeks.svg</a>",
+       "cached":"//upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Seeks.svg/120px-Seeks.svg.png",
+       "engines":[],
+       "type":"image",
+       "personalized":"no"
+     }
+</pre>
+<ul><li> error values
+</li></ul>
+<pre>400 { "error":"bad parameter"}
+404 { "error":"not found" }
+</pre>
+<a name="select_a_result_snippet:_URL_selection_capture_.2B_optional_redirect_to_the_URL_2" id="select_a_result_snippet:_URL_selection_capture_.2B_optional_redirect_to_the_URL_2"></a><h5> <span class="mw-headline">select a result snippet: URL selection capture + optional redirect to the URL</span></h5>
+<p><code> POST /search/img/{query}/{snippet_id} </code>
+</p>
+<ul><li> parameters
+</li></ul>
+<table cellpadding="2" cellspacing="0" border="1">
+
+<tbody><tr>
+<td> Name
+</td><td> Required
+</td><td> Description
+</td></tr>
+<tr>
+<td> <code>query</code>
+</td><td> Yes
+</td><td> url-encoded query string
+</td></tr>
+<tr>
+<td> <code>snippet_id</code>
+</td><td> Yes
+</td><td> snippet 32bit integer id
+</td></tr>
+<tr>
+<td> <code>lang</code>
+</td><td> No
+</td><td> Specifies the language of the query.
+</td></tr>
+<tr>
+<td> <code>redirect</code>
+</td><td> No
+</td><td> redirects to the selected URL (code 302)
+</td></tr>
+<tr>
+<td> <code>cpost</code>
+</td><td> No
+</td><td> seeks node url to which to crosspost the snippet selection (URL-encode).
+</td></tr></tbody></table>
+<ul><li> error values
+</li></ul>
+<pre>403 {"error":"forbidden"}
+404 {"error":"not found"}
+</pre>
+<p>403 error occurs when trying to post a new result snippet with this call.
+</p><p>This call is reserved to the selection of results obtained in response to a query.
+</p><p>For posting a new result snippet, see <a href="/web/20130930043815/http://seeks-project.info/wiki/index.php/API-0.4.0#recommend_a_result_to_the_P2P_collaborative_filter_for_a_given_query" class="external text" title="http://seeks-project.info/wiki/index.php/API-0.4.0#recommend_a_result_to_the_P2P_collaborative_filter_for_a_given_query" rel="nofollow">2.3</a>
+</p>
+<a name="reject_a_result_snippet_2" id="reject_a_result_snippet_2"></a><h5> <span class="mw-headline">reject a result snippet</span></h5>
+<p><code>DELETE /search/img/{query}/{snippet_id}</code>
+</p>
+<ul><li> parameters
+</li></ul>
+<table cellpadding="2" cellspacing="0" border="1">
+
+<tbody><tr>
+<td> Name
+</td><td> Required
+</td><td> Description
+</td></tr>
+<tr>
+<td> <code>query</code>
+</td><td> Yes
+</td><td> url-encoded query string
+</td></tr>
+<tr>
+<td> <code>snippet_id</code>
+</td><td> Yes
+</td><td> snippet 32bit integer id
+</td></tr>
+<tr>
+<td> <code>lang</code>
+</td><td> No
+</td><td> Specifies the language of the query.
+</td></tr>
+</tbody></table>
+<ul><li> error output
+</li></ul>
+<pre>400 {"error":"bad parameter"}
+404 {"error":"not found"}
+</pre>
+<a name="P2P_collaborative_filtering" id="P2P_collaborative_filtering"></a><h4> <span class="mw-headline"> P2P collaborative filtering </span></h4>
+<p>plugin: cf
+</p><p>resources: /suggestion /recommendation
+</p><p>HTTP methods: GET, POST
+</p><p><br>
+</p>
+<a name="get_a_set_of_query_suggestions" id="get_a_set_of_query_suggestions"></a><h5> <span class="mw-headline">get a set of query suggestions</span></h5>
+<p><code>GET /suggestion/{query}</code>
+</p>
+<ul><li> parameters
+</li></ul>
+<table cellpadding="2" cellspacing="0" border="1">
+
+<tbody><tr>
+<td> Name
+</td><td> Required
+</td><td> Description
+</td></tr>
+<tr>
+<td> <code>query</code>
+</td><td> Yes
+</td><td> url-encoded query string
+</td></tr>
+<tr>
+<td> <code>nsugg</code>
+</td><td> No
+</td><td> number of requested suggestions
+</td></tr>
+<tr>
+<td> <code>radius</code>
+</td><td> No
+</td><td> radius of the similarity halo for query search. If not specified, left for the called node to decide.
+</td></tr>
+<tr>
+<td> <code>peers</code>
+</td><td> No
+</td><td> Allowed values, <code>local</code> for suggestions by the called peer only, <code>ring</code> for suggestions from the configured default peer ring of the called node. <code>ring</code> is default.
+</td></tr>
+<tr>
+<td> <code>swords</code>
+</td><td> No
+</td><td> <code>yes</code> or <code>no</code>, specifies whether to filter similar queries with stopwords. Default is defined by the remote node.
+</td></tr></tbody></table>
+<ul><li> example output
+</li></ul>
+<pre>"suggestions":
+[
+ "seeks-project",
+ "project seeks",
+ "seeks p2p"
+]
+</pre>
+<ul><li> error values
+</li></ul>
+<pre>400 {"error":"bad parameter"}
+</pre>
+<a name="get_a_set_of_results_recommendations_from_the_P2P_collaborative_filter" id="get_a_set_of_results_recommendations_from_the_P2P_collaborative_filter"></a><h5> <span class="mw-headline">get a set of results recommendations from the P2P collaborative filter</span></h5>
+<p><code>GET /recommendation/{query}</code>
+</p>
+<ul><li> parameters
+</li></ul>
+<table cellpadding="2" cellspacing="0" border="1">
+
+<tbody><tr>
+<td> Name
+</td><td> Required
+</td><td> Description
+</td></tr>
+<tr>
+<td> <code>query</code>
+</td><td> Yes
+</td><td> url-encoded query string
+</td></tr>
+<tr>
+<td> <code>nreco</code>
+</td><td> No
+</td><td> number of requested result recommendations
+</td></tr>
+<tr>
+<td> <code>radius</code>
+</td><td> No
+</td><td> radius of the similarity halo for query search. If not specified, left for the called node to decide.
+</td></tr>
+<tr>
+<td> <code>peers</code>
+</td><td> No
+</td><td> Allowed values, <code>local</code> for recommendations by the called node only, <code>ring</code> for recommendations from the configured default peer ring of the called node.
+</td></tr>
+<tr>
+<td> <code>lang</code>
+</td><td> No
+</td><td> Specifies the language of the query. Recommended for better results.
+</td></tr>
+<tr>
+<td> <code>order</code>
+</td><td> No
+</td><td> Specifies the sorting of results. Default is <code>rank</code>. Other values are <code>new-date</code> newest to old content, <code>old-date</code> old to newest content, <code>new-activity</code> newest to old recommended results, and <code>old-activity</code> old to newest recommended results.
+</td></tr>
+<tr>
+<td> <code>swords</code>
+</td><td> No
+</td><td> <code>yes</code> or <code>no</code>, specifies whether to filter similar queries with stopwords. Default is defined by the remote node.
+</td></tr>
+</tbody></table>
+<ul><li> example output
+</li></ul>
+<pre>{"query": "seeks",
+"npeers": "4",
+"date": "Wed, 27 Jul 2011 10:34:57 GMT",
+"qtime": 0.08,
+"snippets": [
+  {
+      "id": 1289851243,
+      "title": "Seeks Project",
+      "url": "<a href="/web/20130930043815/http://www.seeks-project.info/" class="external free" title="http://www.seeks-project.info/" rel="nofollow">http://www.seeks-project.info/</a>",
+      "summary": "Seeks is a free and open P2P design and application for enabling social websearch. Its specific purpose is to regroup users whose queries are similar so they can share both the query results and their experience on these results. On th..."
+      "seeks_meta": 4,
+      "seeks_score": 0.000710273,
+      "rank": 0.666667,
+      "cite": "<a href="/web/20130930043815/http://www.seeks-project.info/" class="external free" title="http://www.seeks-project.info/" rel="nofollow">http://www.seeks-project.info/</a>",
+      "engines": [
+          "seeks",
+      ],
+      "words": [
+          "results",
+          "experience"
+      ],
+      "type": "webpage",
+      "personalized": "yes"
+      "snpeers": "3"
+      "hits": "769"
+  },
+ ...]}
+</pre>
+<ul><li> error values
+</li></ul>
+<pre>400 {"error":"bad parameter"}
+</pre>
+<a name="recommend_a_result_to_the_P2P_collaborative_filter_for_a_given_query" id="recommend_a_result_to_the_P2P_collaborative_filter_for_a_given_query"></a><h5> <span class="mw-headline">recommend a result to the P2P collaborative filter for a given query</span></h5>
+<p><code>POST /recommendation/{query}</code>
+</p>
+<ul><li> parameters
+</li></ul>
+<table cellpadding="2" cellspacing="0" border="1">
+
+<tbody><tr>
+<td> Name
+</td><td> Required
+</td><td> Description
+</td></tr>
+<tr>
+<td> <code>query</code>
+</td><td> Yes
+</td><td> url-encoded query string that describes recommended URL.
+</td></tr>
+<tr>
+<td> <code>url</code>
+</td><td> Yes
+</td><td> url-encoded recommended url
+</td></tr>
+<tr>
+<td> <code>title</code>
+</td><td> Yes / No
+</td><td> recommended url title, if not specified, fetched from the URL. If not available, parameter error, must be specified.
+</td></tr>
+<tr>
+<td> <code>radius</code>
+</td><td> No
+</td><td> radius of the halo for query storage. If not specified, left for the called node to decide.
+</td></tr>
+<tr>
+<td> <code>url-check</code>
+</td><td> No
+</td><td> <code>0</code> or <code>1</code>, whether the node should check that the url exists or can be accessed. May not be allowed by every node.
+</td></tr>
+<tr>
+<td> <code>lang</code>
+</td><td> No
+</td><td> Specifies the language of the query. Recommended for better results.
+</td></tr>
+</tbody></table>
+<ul><li> example output
+</li></ul>
+<ul><li> error values
+</li></ul>
+<pre>{ 400 "error":"bad parameter" }
+{ 403 "error":"forbidden" }
+{ 404 "error":"recommended resource cannot be found" }
+</pre>
+<p>403 error can be due to API rate limit, IP control or any protective control policy implemented by the server node.
+</p>
+<a name="remove_a_result_recommendation_from_the_P2P_collaborative_filter" id="remove_a_result_recommendation_from_the_P2P_collaborative_filter"></a><h5> <span class="mw-headline">remove a result recommendation from the P2P collaborative filter</span></h5>
+<p><code>DELETE /recommendation/{query}</code>
+</p>
+<ul><li> parameters
+</li></ul>
+<table cellpadding="2" cellspacing="0" border="1">
+
+<tbody><tr>
+<td> Name
+</td><td> Required
+</td><td> Description
+</td></tr>
+<tr>
+<td> <code>query</code>
+</td><td> Yes
+</td><td> url-encoded query string
+</td></tr>
+<tr>
+<td> <code>url</code>
+</td><td> No
+</td><td> url-encoded url to remove. If specified, only removes this URL, otherwise removes query for the default radius, or <code>radius</code> if specified.
+</td></tr>
+<tr>
+<td> <code>lang</code>
+</td><td> No
+</td><td> Specifies the language of the query.
+</td></tr>
+<tr>
+<td> <code>radius</code>
+</td><td> No
+</td><td> radius of the halo for query removal. If not specified, left for the called node to decide.
+</td></tr>
+</tbody></table>
+<ul><li> example output
+</li></ul>
+<ul><li> error values
+</li></ul>
+<pre>400 {"error":"bad parameter"}
+</pre>
+<a name="get_the_peer_ring_list_of_the_called_node" id="get_the_peer_ring_list_of_the_called_node"></a><h5> <span class="mw-headline">get the peer ring list of the called node</span></h5>
+<p><code>GET /peers</code>
+</p>
+<ul><li> parameters
+</li></ul>
+<p>none
+</p>
+<ul><li> example output
+</li></ul>
+<pre>"peers":
+ [
+  "<a href="/web/20130930043815/http://seeks-project.info/search.php" class="external free" title="http://seeks-project.info/search.php" rel="nofollow">http://seeks-project.info/search.php</a>",
+  "<a href="/web/20130930043815/http://seeks.fr/" class="external free" title="http://seeks.fr/" rel="nofollow">http://seeks.fr/</a>
+ ]
+</pre>
+<a name="database_direct_calls" id="database_direct_calls"></a><h4> <span class="mw-headline"> database direct calls </span></h4>
+<p>plugin: udb-service
+</p><p>resources: /find/dbr /find/bqc
+</p><p>HTTP method: GET, POST
+</p><p><br>
+</p>
+<a name="get_a_database_record" id="get_a_database_record"></a><h5> <span class="mw-headline">get a database record</span></h5>
+<ul><li> GET /find/dbr/{plugin_name}/{urkey}
+<ul><li> where <i>plugin_name</i> is the name of the plugin that stored the record,
+</li><li> <i>urkey</i> is the key (160bit) of the record.
+</li></ul>
+</li></ul>
+<p><br>
+</p>
+<a name="use_LSH_.28locality_sensitive_hashing.29_to_get_a_record_of_recommended_queries_and_URLs" id="use_LSH_.28locality_sensitive_hashing.29_to_get_a_record_of_recommended_queries_and_URLs"></a><h5> <span class="mw-headline">use LSH (locality sensitive hashing) to get a record of recommended queries and URLs</span></h5>
+<ul><li> POST /find/bqc
+<ul><li> body contains a halo of hashed queries, serialized as a protobuffer. TODO: link to more doc.
+</li><li> returns a record serialized as a protobuffer. TODO: link to more doc.
+</li>
