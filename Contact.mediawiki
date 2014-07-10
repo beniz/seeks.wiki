@@ -1,4 +1,4 @@
 You can get in touch with us 
 * Most community activity happens on IRC, freenode network, channel [irc://irc.freenode.net/seeks #seeks] or [irc://irc.freenode.net/seeks-fr #seeks-fr] for french users.
 * [https://lists.sourceforge.net/lists/listinfo/seeks-users seeks-user mailing list]
-* by [mailto:ebenazer@seeks-project.info email].
+* by e-mail: ebenazer@seeks-project.info
