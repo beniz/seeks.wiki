@@ -1,0 +1,41 @@
+Seeks websearch plugin comes with support for a few existing search engines. But the plugin has generic code for building new search engine parsers.
+
+If you'd like to construct a parser for an additional search engine, this is very easy (hum).
+
+== Preparing the field ==
+Go to <code>seeks/src/plugins/websearch/</code>. Here, copy an existing parser (ie <code>se_parser_bing.cpp</code> and <code>se_parser_bing.h</code>) to create the files for your parser.
+Then edit <code>Makefile.am</code> and add your parser in it (same as for the other parsers).
+Edit <code>websearch_configuration.h</code>, add your parser to the define list (the number should be double for each new line).
+
+Not sure but maybe you'll need to hack <code>se_handler.h</code> to add your parser here to.
+
+== Preparing the test ==
+Go to <code>seeks/proxy/src/proxy/tests/</code>. Here, use <code>test_curl_mget</code> to download a sample of the page you are going to parse.
+
+Example: <code>./test_curl_mget 1 http://search.blah.net/search?q=blabla&...</code> The second argument is the number of time you want to download the page.
+
+Save the output to a file, then move this file to <code>seeks/src/plugins/websearch/tests/</code>.
+
+Here, copy test <code>test-bing-parser.cpp</code> to a new file for your parser. Edit this file, remplace <code>bing</code> with your parser name.
+
+Edit the <code>Makefile.am</code>, add the test of your parser in it.
+
+== Preparing the parser ==
+Edit the files (<code>.cpp</code> and <code>.h</code>) of your parser in <code>seeks/src/plugins/websearch/</code>. Remplace the <code>bing</code> keyword (or the equivalent of the parser your have copy) with the keyword of your parser.
+
+Comment the code inside the method.
+
+Launch make. Prey. If this doesn't compile, find why and edit this page (or come and talk with us on irc). If everything goes fine, breath, you are now ready to hack.
+
+== Hack ==
+Okay, now the game begins. Open up <code>se_parser_yourwebsite.cpp</code> and the page you have download with <code>test_curl_mget</code>. The objectif is to find the pattern of the result snippet in this html file and to hack se_parser_yourwebsite to find it.
+
+This is a event based parser, it means that each time he encouter an opening balise, a closing balise or the content of a tag, it will call the corresponding method. You should play with some boolean attributes to indicate where you are in the snippet (declare them in <code>se_parser_yourwebsite.h</code> and initialise them in the constructor). The important part is the creation of your snippet, you should already have the code from the copied parser (a big if with a lot of <code>||</code>).
+
+To test your parser, use the test created in <code>seeks/src/plugins/websearch/tests/</code> on the file download with <code>test_curl_mget</code>. You should have the corresponding number of parsers created and no errors.
+
+Happy hacking.
+
+Here is a very simple example for twitter: [http://paste.debian.net/85371/ se_parser_twitter.cpp] (not include in seeks for the moment)
+
+It looks for <entry> tag, then <title> tag, grab what is inside <title></title> look for <link />, grab the href="" then push it snippet when it encounter </entry>
