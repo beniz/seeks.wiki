@@ -27,7 +27,7 @@
 
 === Technical documents ===
 * [http://web.archive.org/web/20130127010549/http://www.seeks-project.info/seeks/doc/seeks_technical_sheet.pdf Seeks technical sheet], E. Benazera, S. Drouin, 2008.
-** Same in French [http://www.seeks-project.info/seeks/doc/fiche_technique.pdf Seeks fiche technique].
+** Same in French [http://web.archive.org/web/20130127010549/http://www.seeks-project.info/seeks/doc/fiche_technique.pdf Seeks fiche technique].
  A short architectural overview of Seeks.
 
 * [http://web.archive.org/web/20130127010549/http://www.seeks-project.info/seeks/doc/seeks_archi_socwebs_v1.1.pdf Seeks project: Architecture for collaborative social websearch], E. Benazera, S. Drouin, 2006.
