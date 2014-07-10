@@ -14,7 +14,7 @@ Most needed right now are help with the following:
 Some basic tasks that always need some help:
 * Search testing and reporting of bugs.
 * Add support of additional search engines by writing new parsers (we have a shell of code for this, not that difficult).
-* Take a look at the set of active [http://redmine.seeks-project.info/projects/seeks/issues tickets]. Pick one you like.
+* Take a look at the set of active [https://github.com/beniz/seeks/issues tickets]. Pick one you like.
 
 == Hot Plugins ==
 Seeks relies on a modular architecture. Here is a list of plugins that we believe are '''hot''':
