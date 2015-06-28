@@ -215,6 +215,7 @@ The easiest way to start using Seeks is to use a public node. A public node is a
 * Language: many
 
 === seeks.hacktivist.me ===
+* Currently down
 * HTTPS: <div class='monitor webmaster@hacktivist.me'>https://seeks.hacktivist.me/</div>  
 * Owner: webmaster at hacktivist dot me
 * Running: 0.4.1-stable                                                  
