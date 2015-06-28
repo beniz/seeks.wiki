@@ -20,6 +20,36 @@ The easiest way to start using Seeks is to use a public node. A public node is a
 * Options: personalization, images, tweets, clustering, no background content analysis (faster), clustering, similarity, sorting.
 * Language: many.
 
+=== Russian Seeks ===
+* HTTP: http://seeks.ru
+* HTTPS: https://seeks.ru
+* Owner: mikhirev at gmail dot com
+* Running: 0.4.0-stable
+* Options: images, background content analysis, thumbnails, clustering,
+* personalization, P2P
+* Server Options: IPv4, SSL
+* Certificate: SHA1 Fingerprint=35:FF:9E:E5:7D:2F:21:BF:C1:AC:DC:04:D1:27:58:44:08:53:16:3B
+* Language: many
+
+=== seeks.gordon.re ===
+* HTTP: <div class='monitor seeks@gordon.re'>http://seeks.gordon.re</div>
+* HTTPS: <div class='monitor seeks@gordon.re'>https://seeks.gordon.re</div>
+* Owner: seeks at gordon dot re
+* Running: 0.4.0-stable
+* Options: images, background content analysis, thumbnails, clustering,
+* personalization, P2P
+* Server Options: IPv4, ipv6, SSL
+* Language: many
+
+=== seeks.hermes-net.de ===
+* HTTPS: <div class='monitor email@address'>https://seeks.hermes-net.de/</div>  
+* Hidden Service: <div class='monitor email@address'>http://oq7hx5d4ip24ay2f.onion/</div>  
+* Owner: hermes
+* Running: 0.4.1-stable                                                  
+* Options: no background content analysis (faster), image with safesearch on, clustering, similarity
+* Server Options: IPv4, SSL
+* Language: many
+
 === French Seeks ===
 * currently down
 * HTTP:<div class='monitor ebenazer@seeks-project.info'> http://www.seeks.fr/</div>
@@ -68,6 +98,7 @@ The easiest way to start using Seeks is to use a public node. A public node is a
 * Languages: many.
 
 === seeks.homecomputing.fr ===
+* currently down
 * HTTP: <div class='monitor seeks-admin@homecomputing.fr'>http://seeks.homecomputing.fr/</div>
 * Owner : seeks-admin at homecomputing.fr
 * Running: DiAngelo-0.3.5-stable
@@ -85,6 +116,7 @@ The easiest way to start using Seeks is to use a public node. A public node is a
 * Langages: german is default, all other languages supported through ':fr, :en' commands.
 
 === seeks.kafe-in.net ===
+* currently down
 * HTTP:<div class='monitor fab@kafe-in.net'>http://seeks.kafe-in.net/</div>
 * Owner: fab at kafe-in dot net
 * Running: DiAngelo-0.4-experimental
@@ -93,6 +125,7 @@ The easiest way to start using Seeks is to use a public node. A public node is a
 * Language: many
 
 === seeks.okhin.fr ===
+* currently down
 * HTTP: <div class='monitor okhin@okhin.fr'>http://seeks.okhin.fr/</div>
 * Owner: okhin at okhin dot fr
 * Running: DiAngelo-0.4-experimental
@@ -116,6 +149,7 @@ The easiest way to start using Seeks is to use a public node. A public node is a
 * Language: many
 
 === seeks.hsbp.org ===
+* currently down
 * HTTP: <div class='monitor stefan.marsiske@gmail.com'>https://seeks.hsbp.org</div>
 * Owner: stefan.marsiske at gmail dot com
 * Running: Body-0.3.5a-stable
@@ -141,30 +175,8 @@ The easiest way to start using Seeks is to use a public node. A public node is a
 * Language: many
 * Certificate: SHA1 Fingerprint=2E:09:7C:51:06:54:EF:9E:46:AA:79:77:DB:CD:D1:73
 
-=== seeks.ru ===
-* HTTP: http://seeks.ru
-* HTTPS: https://seeks.ru
-* Owner: mikhirev at gmail dot com
-* Running: 0.4.0-stable
-* Options: images, background content analysis, thumbnails, clustering,
-* personalization, P2P
-* Server Options: IPv4, SSL
-* Certificate: SHA1 Fingerprint=35:FF:9E:E5:7D:2F:21:BF:C1:AC:DC:04:D1:27:58:44:08:53:16:3B
-* Language: many
-
-=== seeks.gordon.re ===
-* currently down
-* HTTP: <div class='monitor seeks@gordon.re'>http://seeks.gordon.re</div>
-* HTTPS: <div class='monitor seeks@gordon.re'>https://seeks.gordon.re</div>
-* Owner: seeks at gordon dot re
-* Running: 0.4.0-stable
-* Options: images, background content analysis, thumbnails, clustering,
-* personalization, P2P
-* Server Options: IPv4, ipv6, SSL
-* Language: many
-
 === seeks.haygus.fr ===
-* Currently down
+* Page is not redirecting properly
 * HTTP: <div class='monitor haygus@haygus.fr'>http://seeks.haygus.fr</div>  
 * HTTPS: <div class='monitor haygus@haygus.fr'>https://seeks.haygus.fr</div>  
 * Owner: haygus at haygus dot fr
@@ -185,6 +197,7 @@ The easiest way to start using Seeks is to use a public node. A public node is a
 * Language: many
 
 === s3arch.eu ===
+* Currently down
 * HTTPS: <div class='monitor dpdt1@riseup.net'>https://s3arch.eu</div>  
 * Owner: dpdt1 at riseup dot net
 * Running: 0.4.1-stable                                                  
@@ -204,15 +217,6 @@ The easiest way to start using Seeks is to use a public node. A public node is a
 === seeks.hacktivist.me ===
 * HTTPS: <div class='monitor webmaster@hacktivist.me'>https://seeks.hacktivist.me/</div>  
 * Owner: webmaster at hacktivist dot me
-* Running: 0.4.1-stable                                                  
-* Options: no background content analysis (faster), image with safesearch on, clustering, similarity
-* Server Options: IPv4, SSL
-* Language: many
-
-=== seeks.hermes-net.de ===
-* HTTPS: <div class='monitor email@address'>https://seeks.hermes-net.de/</div>  
-* Hidden Service: <div class='monitor email@address'>http://oq7hx5d4ip24ay2f.onion/</div>  
-* Owner: hermes
 * Running: 0.4.1-stable                                                  
 * Options: no background content analysis (faster), image with safesearch on, clustering, similarity
 * Server Options: IPv4, SSL
