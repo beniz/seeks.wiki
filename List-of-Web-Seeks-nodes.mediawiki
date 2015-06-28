@@ -50,6 +50,15 @@ The easiest way to start using Seeks is to use a public node. A public node is a
 * Server Options: IPv4, SSL
 * Language: many
 
+=== seeks.jeydee.net ===
+* HTTPS: <div class='monitor jd@jeydee.net'>https://seeks.jeydee.net/search.php/websearch-hp/</div>
+* HTTP: http://seeks.jeydee.net/search.php/websearch-hp
+* Owner : jd at jeydee.net
+* Running : DiAngelo-0.3.0-stable
+* Options: clustering, similarity, it's blue !
+* Server Options: personalization
+* Langages: german is default, all other languages supported through ':fr, :en' commands.
+
 === French Seeks ===
 * currently down
 * HTTP:<div class='monitor ebenazer@seeks-project.info'> http://www.seeks.fr/</div>
@@ -105,15 +114,6 @@ The easiest way to start using Seeks is to use a public node. A public node is a
 * Options: image with safesearch on, clustering, similarity
 * Server Options: personalization, IPv4, ipv6,  no logging
 * Languages: many.
-
-=== seeks.jeydee.net ===
-* HTTPS: <div class='monitor jd@jeydee.net'>https://seeks.jeydee.net/search.php/websearch-hp/</div>
-* HTTP: http://seeks.jeydee.net/search.php/websearch-hp
-* Owner : jd at jeydee.net
-* Running : DiAngelo-0.3.0-stable
-* Options: clustering, similarity, it's blue !
-* Server Options: personalization
-* Langages: german is default, all other languages supported through ':fr, :en' commands.
 
 === seeks.kafe-in.net ===
 * currently down
