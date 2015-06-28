@@ -59,6 +59,7 @@ The easiest way to start using Seeks is to use a public node. A public node is a
 * Server Options: personalization
 * Langages: german is default, all other languages supported through ':fr, :en' commands.
 
+== Inactive Nodes ==
 === French Seeks ===
 * currently down
 * HTTP:<div class='monitor ebenazer@seeks-project.info'> http://www.seeks.fr/</div>
