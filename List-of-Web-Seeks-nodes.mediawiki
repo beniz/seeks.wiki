@@ -7,18 +7,18 @@ The easiest way to start using Seeks is to use a public node. A public node is a
 * HTTPS: https://www.seeks-project.info/search.php
 *Owner: ebenazer at seeks-project.info
 *Running: DiAngelo-0.4-experimental
-*Options: personalization, images, clustering, no background content analysis (faster), similarity, sorting.
-*Language: many.
+*Options: personalization, images, clustering, no background content analysis (faster), similarity, sorting
+*Language: many
 
 === Seeks Project Experimental ===
 * currently down
 * HTTP: <div class='monitor ebenazer@seeks-project.info'>http://www.seeks-project.info/search_exp.php</div>
 * HTTPS: https://www.seeks-project.info/search_exp.php
-* Please be sure to read [[When to use an experimental node]] before choosing an experimental node.
+* Please be sure to read [[When to use an experimental node]] before choosing an experimental node
 * Owner: ebenazer at seeks-project.info
 * Running: Experimental branch
-* Options: personalization, images, tweets, clustering, no background content analysis (faster), clustering, similarity, sorting.
-* Language: many.
+* Options: personalization, images, tweets, clustering, no background content analysis (faster), clustering, similarity, sorting
+* Language: many
 
 === Russian Seeks ===
 * HTTP: http://seeks.ru
@@ -36,7 +36,7 @@ The easiest way to start using Seeks is to use a public node. A public node is a
 * HTTPS: <div class='monitor hostmaster@casperlefantom.net'>https://search.casperlefantom.net/</div>
 * HTTP: <div class='monitor hostmaster@casperlefantom.net'>https://search.casperlefantom.net/</div>
 * Owner: hostmaster [at] casperlefantom.net
-* Running: 0.4.1-stable                                                  
+* Running: 0.4.2-experimental
 * Options: no background content analysis (faster), image with safesearch on, clustering, similarity
 * Server Options: IPv4, SSL
 * Language: many
@@ -76,8 +76,8 @@ The easiest way to start using Seeks is to use a public node. A public node is a
 * HTTP:<div class='monitor ebenazer@seeks-project.info'> http://www.seeks.fr/</div>
 * Owner: ebenazer at seeks-project.info
 * Running: DiAngelo-0.4-experimental
-* Options: personalization, images, clustering, no background content analysis (faster), similarity, sorting, thumbnails.
-* Language: many.
+* Options: personalization, images, clustering, no background content analysis (faster), similarity, sorting, thumbnails
+* Language: many
 
 === seeks.hermes-net.de ===
 * currently down
@@ -104,18 +104,18 @@ The easiest way to start using Seeks is to use a public node. A public node is a
 * HTTPS: https://seeks.sileht.net/
 * Owner: sileht at sileht.net
 * Running: DiAngelo-0.4-experimental
-* Options: no background content analysis (faster), clustering, similarity, sorting.
+* Options: no background content analysis (faster), clustering, similarity, sorting
 * Server Options: IPv4, IPv6, no logging, P2P, SSL, no logging
-* Language: many.
+* Language: many
 
 === seeks.w0rld.fr ===
 * currently down, domain seems to not exist
 * HTTPS: <div class='monitor r4is3_your_seeks@w0rld.fr'>https://seeks.w0rld.fr/</div>
 * Owner: r4is3_your_seeks at w0rld.fr
 * Running: DiAngelo-0.3.4-stable
-* Options: content analysis (slower, better results), similarity, thumbnails.
-* Server Options: SSL.
-* Language: many.
+* Options: content analysis (slower, better results), similarity, thumbnails
+* Server Options: SSL
+* Language: many
 
 === seeks.ouahpiti.info ===
 * currently down
@@ -124,9 +124,9 @@ The easiest way to start using Seeks is to use a public node. A public node is a
 *(certificate from cacert, should add https://www.cacert.org/certs/root.crt to your browser before use)
 * Owner: me at ouahpiti.info
 * Running: DiAngelo-0.4-experimental
-* Options: clustering, images, similarity.
+* Options: clustering, images, similarity
 * Server Options: IPv4, IPv6
-* Languages: many.
+* Languages: many
 
 === seeks.homecomputing.fr ===
 * currently down
@@ -135,7 +135,7 @@ The easiest way to start using Seeks is to use a public node. A public node is a
 * Running: DiAngelo-0.3.5-stable
 * Options: image with safesearch on, clustering, similarity
 * Server Options: personalization, IPv4, ipv6,  no logging
-* Languages: many.
+* Languages: many
 
 === seeks.kafe-in.net ===
 * currently down
