@@ -41,15 +41,6 @@ The easiest way to start using Seeks is to use a public node. A public node is a
 * Server Options: IPv4, ipv6, SSL
 * Language: many
 
-=== seeks.hermes-net.de ===
-* HTTPS: <div class='monitor email@address'>https://seeks.hermes-net.de/</div>  
-* Hidden Service: <div class='monitor email@address'>http://oq7hx5d4ip24ay2f.onion/</div>  
-* Owner: hermes
-* Running: 0.4.1-stable                                                  
-* Options: no background content analysis (faster), image with safesearch on, clustering, similarity
-* Server Options: IPv4, SSL
-* Language: many
-
 === seeks.jeydee.net ===
 * HTTPS: <div class='monitor jd@jeydee.net'>https://seeks.jeydee.net/search.php/websearch-hp/</div>
 * HTTP: http://seeks.jeydee.net/search.php/websearch-hp
@@ -77,6 +68,16 @@ The easiest way to start using Seeks is to use a public node. A public node is a
 * Running: DiAngelo-0.4-experimental
 * Options: personalization, images, clustering, no background content analysis (faster), similarity, sorting, thumbnails.
 * Language: many.
+
+=== seeks.hermes-net.de ===
+* currently down
+* HTTPS: <div class='monitor email@address'>https://seeks.hermes-net.de/</div>  
+* Hidden Service: <div class='monitor email@address'>http://oq7hx5d4ip24ay2f.onion/</div>  
+* Owner: hermes
+* Running: 0.4.1-stable                                                  
+* Options: no background content analysis (faster), image with safesearch on, clustering, similarity
+* Server Options: IPv4, SSL
+* Language: many
 
 === seeks.zak.im ===
 * currently down
