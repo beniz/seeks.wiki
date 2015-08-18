@@ -24,18 +24,28 @@ The easiest way to start using Seeks is to use a public node. A public node is a
 * HTTP: http://seeks.ru
 * HTTPS: https://seeks.ru
 * Owner: mikhirev at gmail dot com
-* Running: 0.4.0-stable
+* Running: 0.4.1-stable
 * Options: images, background content analysis, thumbnails, clustering,
 * personalization, P2P
 * Server Options: IPv4, SSL
 * Certificate: SHA1 Fingerprint=35:FF:9E:E5:7D:2F:21:BF:C1:AC:DC:04:D1:27:58:44:08:53:16:3B
 * Language: many
 
+=== search.casperlefantom.net ===
+* Hidden Service: <div class='monitor hostmaster@casperlefantom.net'>http://nrybuqtxgxnavtla.onion/</div>
+* HTTPS: <div class='monitor hostmaster@casperlefantom.net'>https://search.casperlefantom.net/</div>
+* HTTP: <div class='monitor hostmaster@casperlefantom.net'>https://search.casperlefantom.net/</div>
+* Owner: hostmaster [at] casperlefantom.net
+* Running: 0.4.1-stable                                                  
+* Options: no background content analysis (faster), image with safesearch on, clustering, similarity
+* Server Options: IPv4, SSL
+* Language: many
+
 === seeks.gordon.re ===
-* HTTP: <div class='monitor seeks@gordon.re'>http://seeks.gordon.re</div>
 * HTTPS: <div class='monitor seeks@gordon.re'>https://seeks.gordon.re</div>
+* HTTP: <div class='monitor seeks@gordon.re'>http://seeks.gordon.re</div>
 * Owner: seeks at gordon dot re
-* Running: 0.4.0-stable
+* Running: 0.4.1-stable
 * Options: images, background content analysis, thumbnails, clustering,
 * personalization, P2P
 * Server Options: IPv4, ipv6, SSL
