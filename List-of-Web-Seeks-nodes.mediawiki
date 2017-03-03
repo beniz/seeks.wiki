@@ -71,6 +71,7 @@ The easiest way to start using Seeks is to use a public node. A public node is a
 * Langages: german is default, all other languages supported through ':fr, :en' commands.
 
 === seeks.mxchange.org ===
+* ''down - redirects to ISP hosting admin page''
 * HTTPS: <div class='monitor email@address'>https://seeks.mxchange.org/</div> (self-signed)
 * HTTP: <div class='monitor email@address'>http://seeks.mxchange.org/</div>  
 * Hidden Service: -
