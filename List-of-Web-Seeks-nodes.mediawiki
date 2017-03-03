@@ -62,6 +62,7 @@ The easiest way to start using Seeks is to use a public node. A public node is a
 * Language: many
 
 === seeks.jeydee.net ===
+* ''gives apache 404''
 * HTTPS: <div class='monitor jd@jeydee.net'>https://seeks.jeydee.net/search.php/websearch-hp/</div>
 * HTTP: http://seeks.jeydee.net/search.php/websearch-hp
 * Owner : jd at jeydee.net
